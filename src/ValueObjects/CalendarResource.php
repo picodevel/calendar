@@ -116,6 +116,7 @@ class CalendarResource implements Arrayable, Resourceable
 
     public static function make(Model | int | string $id): static
     {
+        /** @phpstan-ignore new.static (private constructor; subclasses must redefine make()) */
         return new static($id);
     }
 

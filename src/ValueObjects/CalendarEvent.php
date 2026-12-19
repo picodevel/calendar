@@ -299,6 +299,7 @@ class CalendarEvent implements Arrayable, Eventable
 
     public static function make(?Model $model = null): static
     {
+        /** @phpstan-ignore new.static (private constructor; subclasses must redefine make()) */
         return new static($model);
     }
 

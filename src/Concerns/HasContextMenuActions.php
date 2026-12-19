@@ -4,7 +4,6 @@ namespace Guava\Calendar\Concerns;
 
 use Filament\Actions\Action;
 use Guava\Calendar\Enums\Context;
-use InvalidArgumentException;
 
 trait HasContextMenuActions
 {
@@ -91,10 +90,6 @@ trait HasContextMenuActions
                 fn ($action) => $action->alpineClickHandler(fn ($action) => "\$wire.mountAction('{$action->getName()}', mountData)")
             )
         ;
-
-        if (! $action instanceof Action) {
-            throw new InvalidArgumentException('Context menu actions must be an instance of ' . Action::class . '.');
-        }
 
         $this->cacheAction($action);
         $cachedActions = data_get($this->cachedContextMenuActions, $context->value, []);

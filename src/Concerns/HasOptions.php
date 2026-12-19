@@ -11,6 +11,8 @@ trait HasOptions
     public function options(array | Closure $options): static
     {
         $this->options = $options;
+
+        return $this;
     }
 
     public function getOptions(): array
