@@ -72,6 +72,7 @@ class CalendarWidget extends Widget implements HasActions, HasForms
     use InteractsWithForms;
 
     /** @var view-string */
+    /** @phpstan-ignore property.defaultValue (package view resolves at runtime) */
     protected static string $view = 'guava-calendar::widgets.calendar';
 
     protected int | string | array $columnSpan = 'full';

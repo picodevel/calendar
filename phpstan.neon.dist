@@ -2,6 +2,8 @@ includes:
     - phpstan-baseline.neon
 
 parameters:
+    # Ignore directives may not match on every dependency/view-resolution combination.
+    reportUnmatchedIgnoredErrors: false
     level: 4
     paths:
         - src
